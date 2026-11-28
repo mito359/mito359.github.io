@@ -34,8 +34,8 @@ els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(fu
 document.documentElement.classList.add('rv-on');
 var last=scrollY,dir=1;addEventListener('scroll',function(){dir=scrollY>=last?1:-1;last=scrollY},{passive:true});
 var io=new IntersectionObserver(function(en){en.forEach(function(e){
- if(e.isIntersecting){e.target.style.setProperty('--ty',(dir>0?40:-40)+'px');e.target.classList.add('in')}
+ if(e.isIntersecting){e.target.style.setProperty('--ty',(dir>0?70:-70)+'px');e.target.classList.add('in')}
  else if(e.boundingClientRect.top>0||e.boundingClientRect.bottom<0){e.target.classList.remove('in')}
-})},{threshold:0,rootMargin:'15% 0px 15% 0px'});
+})},{threshold:0,rootMargin:'0px 0px 0px 0px'});
 els.forEach(function(el){io.observe(el)});
 })();
