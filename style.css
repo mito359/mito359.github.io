@@ -95,3 +95,11 @@ footer{border-top:1px solid #1a1a1a;padding:34px 0}
 @media(max-width:420px){.hero h1{font-size:36px;white-space:nowrap}.typed{font-size:23px;white-space:nowrap}.cursor{height:23px}.btns .btn{width:100%}.soc{width:50px;height:50px}.socs{gap:14px}}
 
 .about h3+.body{margin-top:16px}
+/* hero buttons: equal size, glow */
+.btns{display:grid;grid-template-columns:repeat(3,200px);gap:18px;justify-content:start}
+.btns .btn{width:100%;height:56px;padding:0 12px;border-radius:12px;font-size:17px;background:#150b0b;border:1.5px solid var(--red);color:#fff;box-shadow:0 0 14px rgba(224,62,62,.5),inset 0 0 12px rgba(224,62,62,.22);text-shadow:0 0 8px rgba(224,62,62,.6)}
+.btns .btn.red{background:var(--red);box-shadow:0 0 22px rgba(224,62,62,.75),inset 0 0 12px rgba(255,255,255,.18)}
+.btns .btn:hover{transform:translateY(-2px);filter:none;box-shadow:0 0 26px rgba(224,62,62,.85),inset 0 0 14px rgba(224,62,62,.35)}
+@media(max-width:900px){.btns{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:340px;margin-left:auto;margin-right:auto;justify-content:center}.btns .btn.dark{grid-column:1/3;justify-self:center;width:calc(50% - 7px)}.btns .btn{font-size:16px}}
+.btns .btn{white-space:nowrap}@media(max-width:380px){.btns .btn{font-size:14px;padding:0 4px}}
+.btns .btn.out,.btns .btn.dark{background:var(--red);box-shadow:0 0 22px rgba(224,62,62,.75),inset 0 0 12px rgba(255,255,255,.18);text-shadow:none}
