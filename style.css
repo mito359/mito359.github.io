@@ -92,4 +92,4 @@ footer{border-top:1px solid #1a1a1a;padding:34px 0}
 .row{grid-template-columns:1fr}
 .foot{flex-direction:column;text-align:center}
 }
-@media(max-width:420px){.hero h1{font-size:36px;white-space:nowrap}.typed{font-size:23px;white-space:nowrap}.cursor{height:23px}.btns .btn{width:100%}.soc{width:50px;height:50px}.socs{gap:14px}}
+@media(max-width:420px){.hero h1{font-size:36px;white-space:nowrap}.btns .btn{width:100%}.soc{width:50px;height:50px}.socs{gap:14px}}
