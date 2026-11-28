@@ -83,7 +83,7 @@ footer{border-top:1px solid #1a1a1a;padding:34px 0}
 .hero-pic{order:-1;width:min(300px,76%);margin:44px auto 56px}
 .hero-txt{text-align:center}.hero h1{white-space:normal}.socs,.btns{justify-content:center}.lead{margin-left:auto;margin-right:auto;font-size:18px}
 .role{justify-content:center;font-size:26px}.typed{font-size:30px}.cursor{height:30px}
-.bgword{display:none}
+.bgword{top:78px;right:0;left:0;text-align:center;font-size:22vw;letter-spacing:0;color:#1e1e1e}
 .btn{height:54px;padding:0 26px;font-size:17px}.btns{gap:12px}
 .sec{padding:64px 0}.head{margin-bottom:40px}.head h2{font-size:38px}
 .about{flex-direction:column;gap:36px;text-align:center}.ring.sm{flex:none;width:min(280px,78%)}.tags{justify-content:center}.about h3{font-size:32px}.body{font-size:17px}
