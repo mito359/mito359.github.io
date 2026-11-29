@@ -123,3 +123,12 @@ footer{border-top:1px solid #1a1a1a;padding:34px 0}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 76% 50%,rgba(224,62,62,.16),transparent 52%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/26px 26px;-webkit-mask-image:radial-gradient(circle at 76% 50%,#000 0,transparent 75%);mask-image:radial-gradient(circle at 76% 50%,#000 0,transparent 75%)}
 @media(max-width:860px){.hero::before{background:radial-gradient(circle at 50% 24%,rgba(224,62,62,.20),transparent 50%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(circle at 50% 24%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 50% 24%,#000 0,transparent 70%)}}
 @media(max-width:860px){.br.tr{top:-16px;left:-14px}.br.bl{bottom:-16px;right:-14px}}
+.lang{display:inline-flex;align-items:center;gap:2px;background:#111;border:1px solid var(--red);border-radius:30px;padding:3px;cursor:pointer;font:700 14px/1 Sen,system-ui,sans-serif;color:#e8e8e8;margin-inline-start:24px;flex:none}
+.lang .o{padding:7px 11px;border-radius:30px}.lang .o:last-child{font-family:Cairo,Sen,system-ui,sans-serif}
+.lang .o.on{background:var(--red);color:#fff}
+@media(max-width:860px){.lang{margin-inline-start:auto;margin-inline-end:8px;order:1}.burger{order:2}.lang .o{padding:6px 9px;font-size:13px}}
+html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] h4,html[lang=ar] .btn,html[lang=ar] input,html[lang=ar] textarea{font-family:Cairo,Sen,system-ui,sans-serif}
+html[lang=ar] *{letter-spacing:0!important}
+html[lang=ar] .cursor{margin-left:0;margin-right:6px}
+html[lang=ar] .date,html[lang=ar] .logo{direction:ltr;unicode-bidi:isolate}
+@media(min-width:861px){.links{margin-inline-start:auto}}
