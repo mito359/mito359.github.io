@@ -1,5 +1,5 @@
 (function(){
-var el=document.getElementById('typed'),txt='Cyber Security Engineer',i=0,del=false;
+var el=document.getElementById('typed'),txt='Cyber Security Engineer',i=0,del=false;window.setTyped=function(t){txt=t;i=0;del=false;el.textContent=matchMedia('(prefers-reduced-motion: reduce)').matches?t:''};
 function tick(){
   el.textContent=txt.slice(0,i);
   var d=del?45:110;
@@ -17,7 +17,7 @@ function spy(){var y=scrollY+120,cur=secs[0].id;secs.forEach(function(s){if(s.of
  as.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
 addEventListener('scroll',spy,{passive:true});spy();
 document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();
- document.getElementById('note').textContent="The contact form isn't connected yet. Please reach me through the social links for now."});
+ document.getElementById('note').textContent=window.NOTE_TXT||"The contact form isn't connected yet. Please reach me through the social links for now."});
 })();
 (function(){
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
