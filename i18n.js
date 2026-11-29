@@ -1,0 +1,71 @@
+(function(){
+var D=[
+['.links a[href="#home"]','h','الرئيسية'],
+['.links a[href="#about"]','h','عني'],
+['.links a[href="#studies"]','h','الدراسة'],
+['.links a[href="#certs"]','h','الشهادات'],
+['.links a.cta','h','تواصل'],
+['.hero .eyebrow','h','أهلاً، أنا'],
+['.hero h1','h','أحمد حمدي'],
+['#role-t','h','وأنا'],
+['.hero .lead','h','أمانك أولاً. بدوّر على نقاط الضعف وبحمي الأنظمة والبيانات، باختبارات منتظمة ومتابعة مستمرة مع كل عميل.'],
+['.btns .btn.red','h','حمّل السيرة الذاتية'],
+['.btns .btn.out','h','شوف دراستي'],
+['.btns .btn.dark','h','كلمني'],
+['#about .eyebrow','h','// أنا مين'],
+['#about .head h2','h','نبذة <em>عني</em>'],
+['#about h3','h','أنا <em>مهندس أمن</em>'],
+['#about .body','h','أنا مهندس أمن سيبراني. بساعد في حماية الأنظمة والبيانات عن طريق اكتشاف نقاط الضعف قبل المهاجمين، باختبارات منتظمة ومتابعة مستمرة مع كل عميل. حصلت على شهادات كتير من كورسات مختلفة وعلى الماجستير من الجامعة العربية المفتوحة.'],
+['.tags span:nth-child(1)','h','الأمن السيبراني'],
+['.tags span:nth-child(3)','h','الدعم الفني لتكنولوجيا المعلومات'],
+['#studies .eyebrow','h','// دراستي'],
+['#studies .head h2','h','اللي <em>دارسته</em>'],
+['.card:nth-child(1) h4','h','الأمن السيبراني'],
+['.card:nth-child(1) p','h','اكتشاف نقاط الضعف وحماية الأنظمة والبيانات.'],
+['.card:nth-child(2) h4','h','شبكات سيسكو (CCNA)'],
+['.card:nth-child(2) p','h','درست شبكات CCNA من سيسكو ضمن دراستي في الجامعة العربية المفتوحة.'],
+['.card:nth-child(3) h4','h','الدعم الفني لتكنولوجيا المعلومات'],
+['.card:nth-child(3) p:first-of-type','h','كورس في OmniTech بيغطي أساسيات الدعم الفني وحل مشاكل الأجهزة والأنظمة والشبكات.'],
+['.card:nth-child(4) h4','h','تصميم الشعارات'],
+['.card:nth-child(4) p','h','درست تصميم الشعارات والتصميم البصري.'],
+['.card:nth-child(5) h4','h','تصميم الواجهات وتجربة المستخدم (UX/UI)'],
+['.card:nth-child(5) p','h','درست تصميم الواجهات وتجربة المستخدم.'],
+['#certs .eyebrow','h','// إثباتاتي'],
+['#certs .head h2','h','الشهادات <em>والكورسات</em>'],
+['.cert img','alt','شهادة حضور، Tech Meetup'],
+['.cert h4','h','شهادة حضور - Tech Meetup'],
+['.cert p','h','ورشة تطوير الويب من Insight Academy'],
+['#contact .eyebrow','h','// كلمني'],
+['#contact .head h2','h','تواصل <em>معايا!</em>'],
+['.c-l h3','h','خلينا <em>نتواصل</em>'],
+['.c-l .body','h','لو عندك فرصة شغل أو عايز نتواصل، ابعتلي رسالة وهرد عليك في أقرب وقت.'],
+['#form input[placeholder="First name"]','p','الاسم الأول'],
+['#form input[placeholder="Last name"]','p','اسم العائلة'],
+['#form input[type=email]','p','البريد الإلكتروني'],
+['#form input[type=tel]','p','الموبايل'],
+['#form textarea','p','رسالتك'],
+['#form button','h','ابعت الرسالة'],
+['.foot p','h','&copy; 2026 أحمد حمدي. جميع الحقوق محفوظة.']
+];
+var TYPED={en:'Cyber Security Engineer',ar:'مهندس أمن سيبراني'};
+var NOTE={en:"The contact form isn't connected yet. Please reach me through the social links for now.",ar:'نموذج التواصل لسه مش متوصل. كلمني من خلال حسابات السوشيال دلوقتي.'};
+var TITLE={en:document.title,ar:'أحمد حمدي | مهندس أمن سيبراني'};
+var items=[];
+D.forEach(function(d){var els=document.querySelectorAll(d[0]);if(!els.length)return;els=[].slice.call(els);
+ items.push({els:els,k:d[1],ar:d[2],en:els.map(function(e){return d[1]==='h'?e.innerHTML:d[1]==='p'?e.getAttribute('placeholder'):e.getAttribute('alt')})})});
+function apply(l){
+ var ar=l==='ar',root=document.documentElement;
+ root.lang=l;root.dir=ar?'rtl':'ltr';
+ items.forEach(function(it){it.els.forEach(function(e,i){var v=ar?it.ar:it.en[i];
+  if(it.k==='h')e.innerHTML=v;else if(it.k==='p'){e.setAttribute('placeholder',v);e.setAttribute('aria-label',v)}else e.setAttribute('alt',v)})});
+ document.title=TITLE[l];window.NOTE_TXT=NOTE[l];
+ var n=document.getElementById('note');if(n&&n.textContent)n.textContent=NOTE[l];
+ if(window.setTyped)window.setTyped(TYPED[l]);
+ [].slice.call(document.querySelectorAll('#lang .o')).forEach(function(o){o.classList.toggle('on',o.getAttribute('data-l')===l)});
+ document.getElementById('lang').setAttribute('aria-pressed',ar);
+ try{localStorage.setItem('lang',l)}catch(e){}
+}
+var saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
+apply(saved==='ar'?'ar':'en');
+document.getElementById('lang').addEventListener('click',function(){apply(document.documentElement.lang==='ar'?'en':'ar')});
+})();
