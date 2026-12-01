@@ -108,7 +108,7 @@ footer{border-top:1px solid #1a1a1a;padding:34px 0}
 .card{position:relative}
 .card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 38px 4px rgba(224,62,62,.65),inset 0 0 22px rgba(224,62,62,.25);opacity:0;pointer-events:none}
 .bgword,.hero-pic{translate:0 var(--py,0px);will-change:translate}
-@media (prefers-reduced-motion:no-preference){
+/* scroll reveal: runs for everyone */
 .rv-on .rv{opacity:0;transform:translate3d(0,var(--ty,70px),0) scale(.85) rotate(var(--rot,0deg));filter:blur(8px);will-change:transform,opacity,filter}
 .rv-on .rv.in{opacity:1;transform:none;filter:blur(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0)*30ms),opacity .35s ease calc(var(--i,0)*30ms),filter .45s ease calc(var(--i,0)*30ms)}
 .rv-on .card.rv.in::after{animation:landGlow 1s ease calc(var(--i,0)*30ms + .2s) 1}
@@ -119,7 +119,6 @@ footer{border-top:1px solid #1a1a1a;padding:34px 0}
 .rv-on .head.rv.in u{transform:scaleX(1);transition:transform .45s cubic-bezier(.34,1.56,.64,1) .15s}
 .rv-on .head.rv .eyebrow{letter-spacing:.5em;opacity:0;transition:none}
 .rv-on .head.rv.in .eyebrow{letter-spacing:.08em;opacity:1;transition:letter-spacing .55s ease,opacity .35s ease}
-}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 76% 50%,rgba(224,62,62,.16),transparent 52%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/26px 26px;-webkit-mask-image:radial-gradient(circle at 76% 50%,#000 0,transparent 75%);mask-image:radial-gradient(circle at 76% 50%,#000 0,transparent 75%)}
 @media(max-width:860px){.hero::before{background:radial-gradient(circle at 50% 24%,rgba(224,62,62,.20),transparent 50%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(circle at 50% 24%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 50% 24%,#000 0,transparent 70%)}}
 @media(max-width:860px){.br.tr{top:-16px;left:-14px}.br.bl{bottom:-16px;right:-14px}}
@@ -132,3 +131,21 @@ html[lang=ar] *{letter-spacing:0!important}
 html[lang=ar] .cursor{margin-left:0;margin-right:6px}
 html[lang=ar] .date,html[lang=ar] .logo{direction:ltr;unicode-bidi:isolate}
 @media(min-width:861px){.links{margin-inline-start:auto}}
+
+/* Language switch pill pop: small, always on */
+.lang .o{transition:background-color .2s ease,color .2s ease}
+.lang.anim .o.on{animation:langPop .28s cubic-bezier(.2,.9,.25,1.15) both}
+@keyframes langPop{0%{transform:scale(.86);opacity:.4}100%{transform:scale(1);opacity:1}}
+.lang.anim{animation:langPulse .4s ease}
+@keyframes langPulse{0%{box-shadow:0 0 0 0 rgba(224,62,62,.5)}100%{box-shadow:0 0 0 8px rgba(224,62,62,0)}}
+/* Press feedback: small, always on. Zero-specificity transition so it never replaces .card/.cert/.btn transitions */
+:where(.pressable){transition:transform .15s ease,filter .15s ease,box-shadow .18s ease}
+.pressable{--ps:scale(.96)}
+.card,.cert{--ps:translateY(-2px) scale(.99)}
+input.pressable,textarea.pressable{--ps:scale(.99)}
+.pressable.press,.pressable.press:hover{transform:var(--ps);filter:brightness(1.14);box-shadow:0 0 0 3px rgba(224,62,62,.22),0 8px 22px rgba(224,62,62,.24)}
+/* revealed cards/certs set transform/filter/transition with higher specificity: restate press there */
+.rv-on .rv.in.press{transform:var(--ps);filter:brightness(1.14);transition:transform .15s ease,filter .15s ease,box-shadow .18s ease,opacity .35s ease}
+/* Large motion only: page fade on language switch */
+html.swapping main,html.swapping footer,html.swapping .nav .links{animation:swapFade .3s ease-out both}
+@keyframes swapFade{0%{opacity:.55}100%{opacity:1}}
