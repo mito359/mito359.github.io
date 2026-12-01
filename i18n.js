@@ -26,7 +26,7 @@ var D=[
 ['.tags span:nth-child(1)','h','الأمن السيبراني'],
 ['.tags span:nth-child(3)','h','الدعم الفني لتكنولوجيا المعلومات'],
 ['#studies .eyebrow','h','// دراستي'],
-['#studies .head h2','h','اللي <em>دارسته</em>'],
+['#studies .head h2','h','اللي <em>درسته</em>'],
 ['#studies .card:nth-child(1) h4','h','الأمن السيبراني'],
 ['#studies .card:nth-child(1) p','h','اكتشاف نقاط الضعف وحماية الأنظمة والبيانات.'],
 ['#studies .card:nth-child(2) h4','h','شبكات سيسكو (CCNA)'],
