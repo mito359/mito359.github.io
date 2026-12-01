@@ -161,3 +161,9 @@ html.swapping main,html.swapping footer,html.swapping .nav .links{animation:swap
 .certs .cert{max-width:none;margin:0;display:flex;flex-direction:column;align-items:center}
 .certs .cert img{aspect-ratio:3/2;object-fit:contain;background:#fff;height:auto}
 @media(max-width:860px){.certs{grid-template-columns:1fr}.certs .cert{max-width:600px;margin:0 auto;width:100%}}
+
+/* 4 study cards: center the last one under the row of 3 */
+@media(min-width:861px){.cards .card:last-child:nth-child(3n+1){grid-column:2}}
+
+.cards.one{grid-template-columns:minmax(0,420px);justify-content:center}.xp-date{color:#E03E3E;font-weight:700;margin-bottom:6px}
+@media(min-width:861px){.cards.one .card:last-child:nth-child(3n+1){grid-column:auto}}
