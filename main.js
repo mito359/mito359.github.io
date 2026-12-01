@@ -16,8 +16,29 @@ var secs=[].slice.call(document.querySelectorAll('main section')),as=[].slice.ca
 function spy(){var y=scrollY+120,cur=secs[0].id;secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});
  as.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
 addEventListener('scroll',spy,{passive:true});spy();
-document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();
- document.getElementById('note').textContent=window.NOTE_TXT||"The contact form isn't connected yet. Please reach me through the social links for now."});
+(function(){
+var form=document.getElementById('form'),note=document.getElementById('note'),btn=form.querySelector('button');
+var WA='201010294954',MAIL_ENDPOINT='https://formsubmit.co/ajax/876cdb8e4f101648503c57be6affe77e',busy=false;
+var T={en:{need:'Please write your message first.',ok:'Sent. I got your message by email and WhatsApp is open so you can send it there too.',mail:'Sent to my email. WhatsApp could not open, so message me from the WhatsApp icon.',fail:'The email did not go through. WhatsApp is open, please send it there.',failb:'Could not send. Please use the WhatsApp icon instead.'},
+ar:{need:'اكتب رسالتك الأول.',ok:'تم الإرسال. وصلتني على الإيميل، وواتساب اتفتح عشان تبعتها هناك كمان.',mail:'تم الإرسال على الإيميل. واتساب مافتحش، كلمني من أيقونة واتساب.',fail:'الإيميل ماوصلش. واتساب اتفتح، ابعتها من هناك.',failb:'ماقدرتش أبعت. استخدم أيقونة واتساب بدل كده.'}};
+function L(){return document.documentElement.lang==='ar'?T.ar:T.en}
+form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+ var f=form.querySelectorAll('input'),ta=form.querySelector('textarea');
+ var d={first:f[0].value.trim(),last:f[1].value.trim(),email:f[2].value.trim(),phone:f[3].value.trim(),msg:ta.value.trim()};
+ if(!d.msg){note.textContent=L().need;ta.focus();return}
+ var name=(d.first+' '+d.last).trim();
+ var txt='Hi Ahmed, I am '+(name||'a visitor')+' (from your portfolio).\n\n'+d.msg+(d.email?'\n\nEmail: '+d.email:'')+(d.phone?'\nMobile: '+d.phone:'');
+ var w=window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
+ busy=true;btn.disabled=true;
+ var payload={name:name||'Portfolio visitor',email:d.email||'no-reply@portfolio.local',phone:d.phone,message:d.msg,_subject:'Portfolio message from '+(name||'a visitor'),_template:'table',_captcha:'false'};
+ fetch(MAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+ .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return r.ok&&j.success!=='false'&&j.success!==false})})
+ .catch(function(){return false})
+ .then(function(ok){busy=false;btn.disabled=false;
+  note.textContent=ok?(w?L().ok:L().mail):(w?L().fail:L().failb);
+  if(ok)form.reset()});
+});
+})();
 })();
 (function(){
 var rm=false;
@@ -38,8 +59,15 @@ var io=new IntersectionObserver(function(en){en.forEach(function(e){
  else if(e.boundingClientRect.top>0||e.boundingClientRect.bottom<0){e.target.classList.remove('in')}
 })},{threshold:0,rootMargin:'0px 0px 0px 0px'});
 els.forEach(function(el){io.observe(el)});
-(function(){var a=document.querySelector('a[href="cv.pdf"]');if(!a)return;
-function save(){var bin=atob(window.CV_B64),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
-var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})),d=document.createElement('a');d.href=url;d.download='Ahmed_Hamdy_CV.pdf';document.body.appendChild(d);d.click();setTimeout(function(){URL.revokeObjectURL(url);d.remove()},1500)}
-a.addEventListener('click',function(e){e.preventDefault();if(window.CV_B64)return save();var s=document.createElement('script');s.src='cv-data.js?v=32';s.onload=save;document.head.appendChild(s)})})();
+(function(){var a=document.querySelector('a[href="cv.pdf"]'),pop=document.getElementById('cvpop');if(!a||!pop)return;
+var last=null,files={reg:{v:'CV_B64',src:'cv-data.js?v=33',name:'Ahmed_Hamdy_CV.pdf'},ats:{v:'CVATS_B64',src:'cv-ats-data.js?v=33',name:'Ahmed_Hamdy_CV_ATS.pdf'}};
+function save(k){var f=files[k],bin=atob(window[f.v]),u=new Uint8Array(bin.length);for(var n=0;n<bin.length;n++)u[n]=bin.charCodeAt(n);
+var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})),d=document.createElement('a');d.href=url;d.download=f.name;document.body.appendChild(d);d.click();setTimeout(function(){URL.revokeObjectURL(url);d.remove()},1500)}
+function get(k){var f=files[k];if(window[f.v])return save(k);var s=document.createElement('script');s.src=f.src;s.onload=function(){save(k)};document.head.appendChild(s)}
+function open(){last=document.activeElement;pop.hidden=false;requestAnimationFrame(function(){pop.classList.add('on')});document.documentElement.classList.add('cv-open');var f=pop.querySelector('[data-cv]');f&&f.focus()}
+function close(){pop.classList.remove('on');document.documentElement.classList.remove('cv-open');setTimeout(function(){pop.hidden=true},220);last&&last.focus&&last.focus()}
+a.addEventListener('click',function(e){e.preventDefault();open()});
+pop.addEventListener('click',function(e){var o=e.target.closest('[data-cv]');if(o){get(o.getAttribute('data-cv'));close();return}if(e.target===pop||e.target.closest('.cv-x'))close()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close()});
+})();
 })();
