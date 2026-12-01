@@ -1,5 +1,5 @@
 (function(){
-var el=document.getElementById('typed'),txt='Cyber Security Engineer',i=0,del=false;window.setTyped=function(t){txt=t;i=0;del=false;el.textContent=matchMedia('(prefers-reduced-motion: reduce)').matches?t:''};
+var el=document.getElementById('typed'),txt='Cyber Security Engineer',i=0,del=false;window.setTyped=function(t){txt=t;i=0;del=false;el.textContent=''};
 function tick(){
   el.textContent=txt.slice(0,i);
   var d=del?45:110;
@@ -8,7 +8,7 @@ function tick(){
   else i+=del?-1:1;
   setTimeout(tick,d);
 }
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=txt}else{tick()}
+tick();
 var b=document.querySelector('.burger'),l=document.querySelector('.links');
 b.addEventListener('click',function(){var o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 l.addEventListener('click',function(e){if(e.target.tagName==='A'){l.classList.remove('open');b.setAttribute('aria-expanded','false')}});
@@ -20,14 +20,14 @@ document.getElementById('form').addEventListener('submit',function(e){e.preventD
  document.getElementById('note').textContent=window.NOTE_TXT||"The contact form isn't connected yet. Please reach me through the social links for now."});
 })();
 (function(){
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var rm=false;
 var bar=document.createElement('div');bar.id='prog';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
 var bw=document.querySelector('.bgword'),hp=document.querySelector('.hero-pic'),tick=false;
 function frame(){tick=false;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
- if(!rm&&y<innerHeight*1.4){if(bw)bw.style.setProperty('--py',(y*.28).toFixed(1)+'px');if(hp)hp.style.setProperty('--py',(y*-.08).toFixed(1)+'px')}}
+ if(y<innerHeight*1.4){if(bw)bw.style.setProperty('--py',(y*.28).toFixed(1)+'px');if(hp)hp.style.setProperty('--py',(y*-.08).toFixed(1)+'px')}}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
-if(!('IntersectionObserver' in window)||rm)return;
+if(!('IntersectionObserver' in window))return;
 var els=[].slice.call(document.querySelectorAll('.sec .head,.about .ring,.about>div:nth-child(2),.card,.cert,.contact .c-l,.contact form,.foot'));
 els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(c){return els.indexOf(c)>-1});el.style.setProperty('--i',Math.min(sib.indexOf(el),3));
  if(el.classList.contains('card'))el.style.setProperty('--rot',((sib.indexOf(el)%2)?2.5:-2.5)+'deg');el.classList.add('rv')});
