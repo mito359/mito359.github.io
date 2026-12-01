@@ -18,7 +18,7 @@ function spy(){var y=scrollY+120,cur=secs[0].id;secs.forEach(function(s){if(s.of
 addEventListener('scroll',spy,{passive:true});spy();
 (function(){
 var form=document.getElementById('form'),note=document.getElementById('note'),btn=form.querySelector('button');
-var WA='201010294954',MAIL_ENDPOINT='https://formsubmit.co/ajax/876cdb8e4f101648503c57be6affe77e',busy=false;
+var WA='201010294954',MAIL_ENDPOINT='https://api.web3forms.com/submit',W3KEY='9f6df994-8e2d-4ac3-9b46-086ab56d875e',FS_ENDPOINT='https://formsubmit.co/ajax/876cdb8e4f101648503c57be6affe77e',busy=false;
 var T={en:{need:'Please write your message first.',ok:'Sent. I got your message by email and WhatsApp is open so you can send it there too.',mail:'Sent to my email. WhatsApp could not open, so message me from the WhatsApp icon.',fail:'The email did not go through. WhatsApp is open, please send it there.',failb:'Could not send. Please use the WhatsApp icon instead.'},
 ar:{need:'اكتب رسالتك الأول.',ok:'تم الإرسال. وصلتني على الإيميل، وواتساب اتفتح عشان تبعتها هناك كمان.',mail:'تم الإرسال على الإيميل. واتساب مافتحش، كلمني من أيقونة واتساب.',fail:'الإيميل ماوصلش. واتساب اتفتح، ابعتها من هناك.',failb:'ماقدرتش أبعت. استخدم أيقونة واتساب بدل كده.'}};
 function L(){return document.documentElement.lang==='ar'?T.ar:T.en}
@@ -30,10 +30,12 @@ form.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
  var txt='Hi Ahmed, I am '+(name||'a visitor')+' (from your portfolio).\n\n'+d.msg+(d.email?'\n\nEmail: '+d.email:'')+(d.phone?'\nMobile: '+d.phone:'');
  var w=window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
  busy=true;btn.disabled=true;
- var payload={name:name||'Portfolio visitor',email:d.email||'no-reply@portfolio.local',phone:d.phone,message:d.msg,_subject:'Portfolio message from '+(name||'a visitor'),_template:'table',_captcha:'false'};
- fetch(MAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
- .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return r.ok&&j.success!=='false'&&j.success!==false})})
- .catch(function(){return false})
+ var okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
+ var subj='Portfolio message from '+(name||'a visitor');
+ var p1={access_key:W3KEY,name:name||'Portfolio visitor',phone:d.phone,message:d.msg,subject:subj,from_name:'Portfolio'};if(okEmail)p1.email=d.email;
+ var p2={name:name||'Portfolio visitor',email:okEmail?d.email:'no-reply@portfolio.local',phone:d.phone,message:d.msg,_subject:subj,_template:'table',_captcha:'false'};
+ function post(u,p){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return r.ok&&j.success!=='false'&&j.success!==false})}).catch(function(){return false})}
+ post(MAIL_ENDPOINT,p1).then(function(ok){return ok?true:post(FS_ENDPOINT,p2)})
  .then(function(ok){busy=false;btn.disabled=false;
   note.textContent=ok?(w?L().ok:L().mail):(w?L().fail:L().failb);
   if(ok)form.reset()});
@@ -71,3 +73,19 @@ pop.addEventListener('click',function(e){var o=e.target.closest('[data-cv]');if(
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close()});
 })();
 })();
+
+/* v4: hover only for a real mouse, press-only for touch; no sticky red */
+(function(){var r=document.documentElement,sel='.card,.cert,.cvbox,.cvopt,.tags span,.soc',cur=[];
+function clr(){for(var i=0;i<cur.length;i++)cur[i].classList.remove('hot');cur=[]}
+function mark(t){clr();while(t&&t!==document.documentElement&&t.classList){t.classList.add('hot');cur.push(t);t=t.parentElement}}
+document.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.pointerType==='pen'){r.style.setProperty('--mx',e.clientX+'px');r.style.setProperty('--my',e.clientY+'px')}
+ var t=e.target.closest&&e.target.closest(sel);if(t){var b=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-b.left)+'px');t.style.setProperty('--y',(e.clientY-b.top)+'px')}
+ if(e.pointerType==='mouse'||e.pointerType==='pen')mark(e.target)},{passive:true});
+document.addEventListener('pointerover',function(e){if(e.pointerType==='mouse'||e.pointerType==='pen')mark(e.target)},{passive:true});
+document.addEventListener('pointerleave',function(e){clr()},true);
+document.documentElement.addEventListener('mouseleave',clr);
+document.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'){mark(e.target)}},{passive:true});
+['pointerup','pointercancel','touchend','touchcancel'].forEach(function(n){document.addEventListener(n,function(e){if(e.pointerType==='mouse')return;setTimeout(clr,160);if(document.activeElement&&document.activeElement.blur&&!document.documentElement.classList.contains('kbd'))try{document.activeElement.blur()}catch(_){}},{passive:true})});
+document.addEventListener('keydown',function(e){if(e.key==='Tab')r.classList.add('kbd')});document.addEventListener('pointerdown',function(){r.classList.remove('kbd')},{passive:true});
+})();
+(function(){var n=document.querySelector('.nav');if(!n)return;function s(){n.classList.toggle('scrolled',(window.pageYOffset||document.documentElement.scrollTop)>8)}s();window.addEventListener('scroll',s,{passive:true})})();
