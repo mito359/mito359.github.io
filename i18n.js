@@ -21,8 +21,8 @@ var D=[
 ['.btns .btn.dark','h','كلمني'],
 ['#about .eyebrow','h','// أنا مين'],
 ['#about .head h2','h','نبذة <em>عني</em>'],
-['#about h3','h','أنا <em>مهندس أمن</em>'],
-['#about .body','h','أنا مهندس أمن سيبراني. بساعد في حماية الأنظمة والبيانات عن طريق اكتشاف نقاط الضعف قبل المهاجمين، باختبارات منتظمة ومتابعة مستمرة مع كل عميل. حصلت على شهادات كتير من كورسات مختلفة وبدرس حاليًا في الجامعة العربية المفتوحة.'],
+['#about h3','h','أنا <em>طالب أمن سيبراني</em>'],
+['#about .body','h','أنا طالب أمن سيبراني. بساعد في حماية الأنظمة والبيانات عن طريق اكتشاف نقاط الضعف قبل المهاجمين، باختبارات منتظمة ومتابعة مستمرة مع كل عميل. حصلت على شهادات كتير من كورسات مختلفة وبدرس حاليًا في الجامعة العربية المفتوحة.'],
 ['.tags span:nth-child(1)','h','الأمن السيبراني'],
 ['.tags span:nth-child(3)','h','الدعم الفني لتكنولوجيا المعلومات'],
 ['#studies .eyebrow','h','// دراستي'],
@@ -55,9 +55,9 @@ var D=[
 ['#form button','h','ابعت الرسالة'],
 ['.foot p','h','&copy; 2026 أحمد حمدي. جميع الحقوق محفوظة.']
 ];
-var TYPED={en:'Cyber Security Engineer',ar:'مهندس أمن سيبراني'};
+var TYPED={en:'Cybersecurity Student',ar:'طالب أمن سيبراني'};
 var NOTE={en:"The contact form isn't connected yet. Please reach me through the social links for now.",ar:'نموذج التواصل لسه مش متوصل. كلمني من خلال حسابات السوشيال دلوقتي.'};
-var TITLE={en:document.title,ar:'أحمد حمدي | مهندس أمن سيبراني'};
+var TITLE={en:document.title,ar:'أحمد حمدي | طالب أمن سيبراني'};
 var items=[];
 D.forEach(function(d){var els=document.querySelectorAll(d[0]);if(!els.length)return;els=[].slice.call(els);
  items.push({els:els,k:d[1],ar:d[2],en:els.map(function(e){return d[1]==='h'?e.innerHTML:d[1]==='p'?e.getAttribute('placeholder'):e.getAttribute('alt')})})});
