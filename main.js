@@ -1,5 +1,5 @@
 (function(){
-var el=document.getElementById('typed'),txt='Cyber Security Engineer',i=0,del=false;window.setTyped=function(t){txt=t;i=0;del=false;el.textContent=''};
+var el=document.getElementById('typed'),txt='Cybersecurity Student',i=0,del=false;window.setTyped=function(t){txt=t;i=0;del=false;el.textContent=''};
 function tick(){
   el.textContent=txt.slice(0,i);
   var d=del?45:110;
