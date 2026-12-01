@@ -132,20 +132,3 @@ html[lang=ar] *{letter-spacing:0!important}
 html[lang=ar] .cursor{margin-left:0;margin-right:6px}
 html[lang=ar] .date,html[lang=ar] .logo{direction:ltr;unicode-bidi:isolate}
 @media(min-width:861px){.links{margin-inline-start:auto}}
-
-/* Language switch effect */
-@media (prefers-reduced-motion:no-preference){
-.lang .o{transition:background-color .26s ease,color .26s ease}
-.lang.anim .o.on{animation:langPop .36s cubic-bezier(.2,.9,.25,1.15) both}
-@keyframes langPop{0%{transform:scale(.86);opacity:.35}55%{opacity:1}100%{transform:scale(1);opacity:1}}
-.lang.anim{animation:langPulse .5s ease}
-@keyframes langPulse{0%{box-shadow:0 0 0 0 rgba(224,62,62,.5)}100%{box-shadow:0 0 0 10px rgba(224,62,62,0)}}
-html.swapping main,html.swapping footer,html.swapping .nav .links{animation:swapFade .34s ease-out both}
-@keyframes swapFade{0%{opacity:.55}100%{opacity:1}}
-/* press feedback */
-.pressable{--ps:scale(.955);transition:transform .18s cubic-bezier(.25,.9,.3,1),filter .18s ease,box-shadow .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
-.pressable.press,.pressable.press:hover{transform:var(--ps);filter:brightness(1.16);box-shadow:0 0 0 3px rgba(224,62,62,.22),0 10px 26px rgba(224,62,62,.26)}
-.card,.cert{--ps:translateY(-2px) scale(.99)}
-input.pressable,textarea.pressable{--ps:scale(.99)}
-@media (hover:hover){.pressable:hover{filter:brightness(1.1)}}
-}
