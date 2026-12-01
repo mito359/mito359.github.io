@@ -38,4 +38,8 @@ var io=new IntersectionObserver(function(en){en.forEach(function(e){
  else if(e.boundingClientRect.top>0||e.boundingClientRect.bottom<0){e.target.classList.remove('in')}
 })},{threshold:0,rootMargin:'0px 0px 0px 0px'});
 els.forEach(function(el){io.observe(el)});
+(function(){var a=document.querySelector('a[href="cv.pdf"]');if(!a)return;
+function save(){var bin=atob(window.CV_B64),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})),d=document.createElement('a');d.href=url;d.download='Ahmed_Hamdy_CV.pdf';document.body.appendChild(d);d.click();setTimeout(function(){URL.revokeObjectURL(url);d.remove()},1500)}
+a.addEventListener('click',function(e){e.preventDefault();if(window.CV_B64)return save();var s=document.createElement('script');s.src='cv-data.js?v=32';s.onload=save;document.head.appendChild(s)})})();
 })();
