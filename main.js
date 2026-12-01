@@ -62,11 +62,14 @@ var io=new IntersectionObserver(function(en){en.forEach(function(e){
 })},{threshold:0,rootMargin:'0px 0px 0px 0px'});
 els.forEach(function(el){io.observe(el)});
 (function(){var a=document.querySelector('a[href="cv.pdf"]'),pop=document.getElementById('cvpop');if(!a||!pop)return;
-var last=null,files={reg:{v:'CV_B64',src:'cv-data.js?v=33',name:'Ahmed_Hamdy_CV.pdf'},ats:{v:'CVATS_B64',src:'cv-ats-data.js?v=33',name:'Ahmed_Hamdy_CV_ATS.pdf'}};
+var last=null,files={reg:{v:'CV_B64',src:'cv-data.js?v=46',name:'Ahmed_Hamdy_CV.pdf'},ats:{v:'CVATS_B64',src:'cv-ats-data.js?v=46',name:'Ahmed_Hamdy_CV_ATS.pdf'}};
 function save(k){var f=files[k],bin=atob(window[f.v]),u=new Uint8Array(bin.length);for(var n=0;n<bin.length;n++)u[n]=bin.charCodeAt(n);
 var url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})),d=document.createElement('a');d.href=url;d.download=f.name;document.body.appendChild(d);d.click();setTimeout(function(){URL.revokeObjectURL(url);d.remove()},1500)}
-function get(k){var f=files[k];if(window[f.v])return save(k);var s=document.createElement('script');s.src=f.src;s.onload=function(){save(k)};document.head.appendChild(s)}
-function open(){last=document.activeElement;pop.hidden=false;requestAnimationFrame(function(){pop.classList.add('on')});document.documentElement.classList.add('cv-open');var f=pop.querySelector('[data-cv]');f&&f.focus()}
+function load(k,cb){var f=files[k];if(window[f.v]){cb&&cb();return}if(f.loading){f.loading.push(cb);return}f.loading=[cb];var s=document.createElement('script');s.src=f.src;s.onload=function(){var q=f.loading;f.loading=null;q.forEach(function(c){c&&c()})};s.onerror=function(){var q=f.loading;f.loading=null;s.remove();alert('Could not load the CV file. Check your connection and try again.')};document.head.appendChild(s)}
+function get(k){if(window[files[k].v])return save(k);load(k,function(){save(k)})}
+function preload(){load('reg');load('ats')}
+setTimeout(preload,2500)
+function open(){preload();last=document.activeElement;pop.hidden=false;requestAnimationFrame(function(){pop.classList.add('on')});document.documentElement.classList.add('cv-open');var f=pop.querySelector('[data-cv]');f&&f.focus()}
 function close(){pop.classList.remove('on');document.documentElement.classList.remove('cv-open');setTimeout(function(){pop.hidden=true},220);last&&last.focus&&last.focus()}
 a.addEventListener('click',function(e){e.preventDefault();open()});
 pop.addEventListener('click',function(e){var o=e.target.closest('[data-cv]');if(o){get(o.getAttribute('data-cv'));close();return}if(e.target===pop||e.target.closest('.cv-x'))close()});
