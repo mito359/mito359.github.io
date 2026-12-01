@@ -62,7 +62,7 @@ var D=[
 ];
 var TYPED={en:'Cybersecurity Student',ar:'طالب أمن سيبراني'};
 var NOTE={en:"The contact form isn't connected yet. Please reach me through the social links for now.",ar:'نموذج التواصل لسه مش متوصل. كلمني من خلال حسابات السوشيال دلوقتي.'};
-var TITLE={en:document.title,ar:'أحمد حمدي | طالب أمن سيبراني'};
+var TITLE={en:document.title,ar:'أحمد حمدي (Ahmed Hamdy) | طالب أمن سيبراني'};
 var items=[];
 D.forEach(function(d){var els=document.querySelectorAll(d[0]);if(!els.length)return;els=[].slice.call(els);
  items.push({els:els,k:d[1],ar:d[2],en:els.map(function(e){return d[1]==='h'?e.innerHTML:d[1]==='p'?e.getAttribute('placeholder'):e.getAttribute('alt')})})});
