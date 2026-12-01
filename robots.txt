@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://mito359.github.io/sitemap.xml
