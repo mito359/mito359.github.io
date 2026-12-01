@@ -155,3 +155,9 @@ html.swapping main,html.swapping footer,html.swapping .nav .links{animation:swap
 .ring.cut::before{content:"";position:absolute;left:-22%;right:-22%;top:-14%;bottom:-8%;background:radial-gradient(ellipse 50% 50% at 50% 46%,rgba(224,62,62,.36) 0%,rgba(224,62,62,.14) 50%,rgba(224,62,62,0) 100%);pointer-events:none}
 .ring.cut img{position:relative;display:block;width:100%;height:auto;object-fit:contain;-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%);filter:drop-shadow(0 0 22px rgba(224,62,62,.28))}
 .hero-pic:has(.cut) .br{display:none}
+
+/* Two certificates side by side */
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+.certs .cert{max-width:none;margin:0;display:flex;flex-direction:column;align-items:center}
+.certs .cert img{aspect-ratio:3/2;object-fit:contain;background:#fff;height:auto}
+@media(max-width:860px){.certs{grid-template-columns:1fr}.certs .cert{max-width:600px;margin:0 auto;width:100%}}
