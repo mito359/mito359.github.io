@@ -149,3 +149,9 @@ input.pressable,textarea.pressable{--ps:scale(.99)}
 /* Large motion only: page fade on language switch */
 html.swapping main,html.swapping footer,html.swapping .nav .links{animation:swapFade .3s ease-out both}
 @keyframes swapFade{0%{opacity:.55}100%{opacity:1}}
+
+/* Cutout portrait blended into the page */
+.ring.cut{border:0;border-radius:0;background:none;overflow:visible;box-shadow:none;aspect-ratio:auto;position:relative}
+.ring.cut::before{content:"";position:absolute;left:-22%;right:-22%;top:-14%;bottom:-8%;background:radial-gradient(ellipse 50% 50% at 50% 46%,rgba(224,62,62,.36) 0%,rgba(224,62,62,.14) 50%,rgba(224,62,62,0) 100%);pointer-events:none}
+.ring.cut img{position:relative;display:block;width:100%;height:auto;object-fit:contain;-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%);filter:drop-shadow(0 0 22px rgba(224,62,62,.28))}
+.hero-pic:has(.cut) .br{display:none}
