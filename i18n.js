@@ -18,7 +18,7 @@ var D=[
 ['.links a[href="#certs"]','h','الشهادات'],
 ['.links a.cta','h','تواصل'],
 ['.hero .eyebrow','h','أهلاً، أنا'],
-['.hero h1','h','أحمد حمدي'],
+['.hero h1','h','سايبر مع أحمد<small class="rn">أحمد حمدي</small>'],
 ['#role-t','h','وأنا'],
 ['.hero .lead','h','أمانك أولاً. بدوّر على نقاط الضعف وبحمي الأنظمة والبيانات، باختبارات منتظمة ومتابعة مستمرة مع كل عميل.'],
 ['.btns .btn.red','h','تحميل السيرة الذاتية'],
@@ -65,11 +65,12 @@ var D=[
 ['#form input[type=tel]','p','الموبايل'],
 ['#form textarea','p','رسالتك'],
 ['#form button','h','ابعت الرسالة'],
-['.foot p','h','&copy; 2026 أحمد حمدي. جميع الحقوق محفوظة.']
+['.foot p','h','&copy; 2026 سايبر مع أحمد. جميع الحقوق محفوظة.']
 ];
 var TYPED={en:'Cybersecurity Student',ar:'طالب أمن سيبراني'};
 var NOTE={en:"The contact form isn't connected yet. Please reach me through the social links for now.",ar:'نموذج التواصل لسه مش متوصل. كلمني من خلال حسابات السوشيال دلوقتي.'};
-var TITLE={en:document.title,ar:'أحمد حمدي (Ahmed Hamdy) | طالب أمن سيبراني'};
+var TITLE={en:document.title,ar:'سايبر مع أحمد | أحمد حمدي، طالب أمن سيبراني'};
+var DESC={ar:'سايبر مع أحمد: بورتفوليو أحمد حمدي، طالب أمن سيبراني ومصمم شعارات.'};var MD=document.querySelector('meta[name=description]');if(MD)DESC.en=MD.getAttribute('content');
 var items=[];
 D.forEach(function(d){var els=document.querySelectorAll(d[0]);if(!els.length)return;els=[].slice.call(els);
  items.push({els:els,k:d[1],ar:d[2],en:els.map(function(e){return d[1]==='h'?e.innerHTML:d[1]==='p'?e.getAttribute('placeholder'):e.getAttribute('alt')})})});
@@ -78,7 +79,7 @@ function apply(l){
  root.lang=l;root.dir=ar?'rtl':'ltr';
  items.forEach(function(it){it.els.forEach(function(e,i){var v=ar?it.ar:it.en[i];
   if(it.k==='h')e.innerHTML=v;else if(it.k==='p'){e.setAttribute('placeholder',v);e.setAttribute('aria-label',v)}else e.setAttribute('alt',v)})});
- document.title=TITLE[l];window.NOTE_TXT=NOTE[l];
+ document.title=TITLE[l];if(MD)MD.setAttribute('content',DESC[l]);window.NOTE_TXT=NOTE[l];
  var n=document.getElementById('note');if(n&&n.textContent)n.textContent=NOTE[l];
  if(window.setTyped)window.setTyped(TYPED[l]);
  [].slice.call(document.querySelectorAll('#lang .o')).forEach(function(o){o.classList.toggle('on',o.getAttribute('data-l')===l)});
