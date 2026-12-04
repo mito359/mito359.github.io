@@ -18,7 +18,7 @@ var D=[
 ['.links a[href="#certs"]','h','الشهادات'],
 ['.links a.cta','h','تواصل'],
 ['.hero .eyebrow','h','أهلاً، أنا'],
-['.hero h1','h','سايبر مع أحمد<small class="rn">أحمد حمدي</small>'],
+['.hero h1','h','أحمد حمدي'],
 ['#role-t','h','وأنا'],
 ['.hero .lead','h','أمانك أولاً. بدوّر على نقاط الضعف وبحمي الأنظمة والبيانات، باختبارات منتظمة ومتابعة مستمرة مع كل عميل.'],
 ['.btns .btn.red','h','تحميل السيرة الذاتية'],
@@ -65,7 +65,7 @@ var D=[
 ['#form input[type=tel]','p','الموبايل'],
 ['#form textarea','p','رسالتك'],
 ['#form button','h','ابعت الرسالة'],
-['.foot p','h','&copy; 2026 سايبر مع أحمد. جميع الحقوق محفوظة.']
+['.foot p','h','&copy; 2026 أحمد حمدي. جميع الحقوق محفوظة.']
 ];
 var TYPED={en:'Cybersecurity Student',ar:'طالب أمن سيبراني'};
 var NOTE={en:"The contact form isn't connected yet. Please reach me through the social links for now.",ar:'نموذج التواصل لسه مش متوصل. كلمني من خلال حسابات السوشيال دلوقتي.'};
